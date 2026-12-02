@@ -91,7 +91,7 @@ Keep these outside the web root, restrict their permissions (the code sets `0600
 - **"Not connected yet"**: the config file does not exist or has no refresh token. Authorize again.
 - **"Netatmo did not return a refresh token"**: the redirect URI must match exactly. The page uses its own URL, so check that the scheme (http/https) and host are correct.
 - **"Could not load Netatmo data"**: check the error text. Usually the refresh token has been revoked, and Reset setup followed by Authorize fixes it.
-- **Nothing written to `bodies.log`**: check that the folder exists and is writable by the PHP user, and that Netatmo can reach the HTTPS URL of `webhook.php`.
+- **Nothing written to `netatmo.log`**: check that the folder exists and is writable by the PHP user, and that Netatmo can reach the HTTPS URL of `webhook.php`.
 
 ## Netatmo API references
 
