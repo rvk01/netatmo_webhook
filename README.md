@@ -45,7 +45,7 @@ The project has two files that sit side by side on a web server:
 4. In `webhook.php`, set the log path:
 
    ```php
-   const BODIES_LOG = '/home/www.private/netatmo.log';
+   const LOG_FILE = '/home/www.private/netatmo.log';
    ```
 
 5. Open `webhook_manage.php` in your browser, enter your Client ID and Client secret, and click **Authorize**. You are sent to Netatmo, approve access, and come back to the page. The credentials and tokens are saved to `CONFIG_FILE`.
@@ -58,19 +58,20 @@ The project has two files that sit side by side on a web server:
 - **Webhook**: shows the registered webhook. Only one webhook can exist, so the page shows either the current one with a **Delete** button, or an input to add one when none exists.
 - **Reset setup**: deletes the config and data files and returns to the authorization screen.
 
-Incoming pushes are appended to `bodies.log` as:
+Incoming pushes are appended to `netatmo.log` as:
 
 ```
-[2026-12-02T14:03:10+01:00] {"user_id": "...", "push_type": "device_event", ...}
+[2026-12-02T14:03:10+01:00]
+{"extra_params":{"modules":[{"co2":826,"co2_calibrating":false,"firmware":300, ...
 ```
 
 ## Files created at runtime
 
 | File | Contents | Sensitive |
 |------|----------|-----------|
-| `netatmo_webhook.json` | Client ID, client secret, refresh token, access token, expiry | Yes |
-| `netatmo_data.json` | Full `api/homesdata` response | Personal data (e-mail, locations) |
-| `bodies.log` | Raw push bodies from Netatmo | Possibly |
+| `netatmo_config.json` | Client ID, client secret, refresh token, access token, expiry | Yes |
+| `netatmo_homesdata.json` | Full `api/homesdata` response | Personal data (e-mail, locations) |
+| `netatmo.log` | Raw push bodies from Netatmo | Possibly |
 
 Keep these outside the web root, restrict their permissions (the code sets `0600`), and never commit them to Git. Add them to `.gitignore`:
 
@@ -100,4 +101,4 @@ Keep these outside the web root, restrict their permissions (the code sets `0600
 
 ## License
 
-Add your chosen license here.
+-
